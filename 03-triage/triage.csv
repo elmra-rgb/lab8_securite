@@ -1,0 +1,16 @@
+ID,Source,Élément,Preuve,Confiance,Sévérité,Impact,Référence OWASP,Recommandation,Statut
+FIND-001,Yaazhini,Communications HTTP non chiffrées (36 URLs),yaazhini_notes.md - F1,Forte,High,Interception MITM,MASVS-NETWORK-1,Forcer HTTPS TLS 1.2+,Confirmé
+FIND-002,Yaazhini,debuggable=true en production,yaazhini_notes.md - F3,Forte,High,Débogage et extraction de données,MASVS-CODE-2,Définir debuggable=false,Confirmé
+FIND-003,BeVigil,Weak Crypto Algorithms (160+ occ.),bevigil_notes.md,Forte,Medium,Algorithmes cassables,MASVS-CRYPTO-1,Migrer vers AES-256-GCM / SHA-256,Confirmé
+FIND-004,Yaazhini,allowBackup=true,yaazhini_notes.md - F4,Forte,Medium,Extraction via adb backup,MASVS-STORAGE-2,Définir allowBackup=false,Confirmé
+FIND-005,BeVigil,Generic Secret Key dans le code,bevigil_notes.md - Strings,Forte,Medium,Clé secrète exposée,MASVS-STORAGE-1,Utiliser Android KeyStore,Confirmé
+FIND-006,Yaazhini,Weak Hash MD5 (4 occ.),yaazhini_notes.md - F7,Forte,Medium,Collisions MD5 connues,MASVS-CRYPTO-1,Remplacer par SHA-256,Confirmé
+FIND-007,BeVigil,Task Hijacking (30+ Activities exportées),bevigil_notes.md,Moyenne,Medium,Détournement de tâches,MASVS-PLATFORM-2,Restreindre exported=false,Confirmé
+FIND-008,Yaazhini,JavaScript enabled in WebView (3 occ.),yaazhini_notes.md - F10,Moyenne,Medium,XSS via WebView,MASVS-PLATFORM-2,Désactiver JS si non nécessaire,Confirmé
+FIND-009,BeVigil,Insecure Random (60+ occ.),bevigil_notes.md,Forte,Medium,Valeurs prévisibles,MASVS-CRYPTO-1,Utiliser SecureRandom,Confirmé
+FIND-010,Yaazhini,Signature SHA1withRSA,yaazhini_notes.md - F9,Forte,Medium,Signature faible,MASVS-CRYPTO-1,Signer avec SHA256withRSA,Confirmé
+FIND-011,Yaazhini,External Storage (13 occ.),yaazhini_notes.md - F11,Moyenne,Low,Données accessibles par autres apps,MASVS-STORAGE-2,Utiliser stockage interne,Confirmé
+FIND-012,Yaazhini,Missing Copy/Paste Protection (9 champs),yaazhini_notes.md - F12,Moyenne,Low,Fuite via clipboard,MASVS-PLATFORM-2,Désactiver sur champs sensibles,Confirmé
+FIND-013,BeVigil,Tapjacking (10+ occ.),bevigil_notes.md,Moyenne,Low,Overlay malveillant,MASVS-PLATFORM-2,filterTouchesWhenObscured=true,Confirmé
+FIND-014,Yaazhini,Missing Screenshot Protection,yaazhini_notes.md - F13,Faible,Low,Capture d'écran possible,MASVS-STORAGE-2,Ajouter FLAG_SECURE,Confirmé
+FIND-015,BeVigil,CBC Padding Oracle (20+ occ.),bevigil_notes.md,Moyenne,Medium,Attaque par oracle de padding,MASVS-CRYPTO-1,Utiliser AES-GCM,Confirmé
